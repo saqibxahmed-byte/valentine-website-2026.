@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jannat 🎀</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Floating emojis */
+.emoji{
+  position:fixed;
+  font-size:22px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Main box */
+.box{
+  width:90%;
+  max-width:380px;
+  background:#c2185b;
+  color:white;
+  padding:22px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,0.35);
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  border-radius:20px;
+  border:none;
+  font-size:16px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.fade{
+  background:rgba(255,255,255,0.5);
+  color:#000;
+}
+
+.fade:active{
+  background:#ff4fa3;
+  color:#fff;
+}
+
+.main-btn{
+  background:#ff2f92;
+  color:white;
+  font-size:17px;
+}
+
+/* Right corner button */
+.right{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999;
+}
+
+/* Stickers */
+.sticker{
+  font-size:42px;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  50%{transform:translateY(-10px);}
+}
+
+/* Slider */
+input[type=range]{width:100%;}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/07/audio_f7c50ef2fd.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="box" id="page1">
+  <div class="sticker">😽 🦀</div>
+  <h3>Jannat 🌚💟<br>Do you like me?</h3>
+
+  <button class="fade teleport">Yes 🫶</button>
+  <button class="fade teleport">No 😼</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="box" id="page2" style="display:none;">
+  <h3>Jannat 💕<br>How much do you love me?</h3>
+
+  <input type="range" min="100" max="10000" value="100"
+    oninput="this.nextElementSibling.innerText=this.value+'% ❤️‍🔥'">
+  <p>100% ❤️‍🔥</p>
+
+  <button class="main-btn" onclick="nextPage(3)">Next ✨</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="box" id="page3" style="display:none;">
+  <h3>
+    Jannat 🎀<br>
+    Will you be my Valentine<br>
+    on February 14th, 2026? 💋
+  </h3>
+
+  <button class="main-btn" onclick="nextPage(4)">Yes 💟</button>
+  <button class="fade teleport">No 🌚</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="box" id="page4" style="display:none;">
+  <h2>Jannat, my love 💕</h2>
+  <p>
+    Yay! I'm the luckiest person in the world! 😽💋💟<br><br>
+    Now come get your gift 🎀<br>
+    A big warm hug 🫂 and a huge kiss 💋
+  </p>
+</div>
+
+<!-- LOVE BUTTON (ONLY FOR PAGE 1) -->
+<button class="main-btn right" id="loveBtn" onclick="goToSecondPage()">
+  I don’t like you, I love you ❤️‍🔥
+</button>
+
+<script>
+/* Allowed emojis only */
+const emojis=["💋","🌚","💕","😽","😼","🫶","🦀","🫂","❤️‍🔥","💟","✨","🎀","🎊"];
+
+/* Emoji rain */
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="emoji";
+  e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+},300);
+
+/* Teleport buttons */
+document.querySelectorAll(".teleport").forEach(btn=>{
+  btn.addEventListener("mouseover",()=>{
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*70+"%";
+    btn.style.top=Math.random()*70+"%";
+  });
+});
+
+/* Love button → ONLY first page */
+function goToSecondPage(){
+  document.getElementById("loveBtn").style.display="none";
+  nextPage(2);
+}
+
+/* Page switch */
+function nextPage(n){
+  document.querySelectorAll(".box").forEach(b=>b.style.display="none");
+  document.getElementById("page"+n).style.display="block";
+  document.getElementById("bgm").play();
+}
+</script>
+
+</body>
+</html>
